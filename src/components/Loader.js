@@ -1,25 +1,26 @@
 import React, { useEffect } from 'react';
-import loadingVideo from '../ASD intro.mp4'; // Ensure the path to your video is correct
+import { motion } from 'framer-motion';
+import logo from '../LOGO2.png';
 
 const Loader = () => {
   useEffect(() => {
-    const videoElement = document.getElementById('loadingVideo');
-    videoElement.onended = () => {
-      // Handle what happens when the video ends
-      console.log('Video has ended.'); // You can replace this with your logic
-    };
+    // No need for video handling since we're using an image
   }, []);
 
   return (
-     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <video
-        id="loadingVideo"
-        src={loadingVideo}
-        autoPlay
-        loop={false} // Set loop to false to play only once
-        muted
-        className="h-2/4 w-2/4 object-cover" // Adjusted size to 75% of the viewport
-        style={{ position: 'relative' }} // Change to relative for better centering
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <motion.img
+        src={logo}
+        alt="Loading Logo"
+        className="h-2/4 w-2/4 object-contain"
+        initial={{ scale: 0.5, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{
+          duration: 1,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatType: "reverse",
+        }}
       />
     </div>
   );
