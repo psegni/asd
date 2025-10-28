@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import infinityLogo from '../logoinfinite.png';
+import infinityLogo from '../LOGO2.png';
 import infinityLogoColored from '../LOGO2.png';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from './ThemeContext';
